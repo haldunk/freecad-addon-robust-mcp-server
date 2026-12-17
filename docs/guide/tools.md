@@ -25,7 +25,7 @@ For detailed documentation including parameters and examples, see [MCP Tools Ref
 | [Draft ShapeString](#draft-tools)               | 6     | 3D text geometry for emboss/engrave  |
 | [Validation](#validation-tools)                 | 4     | Object/document health checking      |
 | [View & Display](#view-tools)                   | 11    | View control, screenshots (GUI only) |
-| [Export/Import](#export-tools)                  | 7     | File format conversion               |
+| [Export/Import](#export-tools)                  | 11    | File format conversion               |
 | [CAM](#cam-tools)                               | 23    | CAM jobs, toolpaths, G-code          |
 | [Macros](#macro-tools)                          | 6     | Macro management                     |
 | [Utility](#utility-tools)                       | 7     | Undo/redo, parts library             |
@@ -422,6 +422,10 @@ It sends the image directly to clients that support MCP image blocks.
 | `export_iges` | Export to IGES format              |
 | `import_step` | Import STEP files                  |
 | `import_stl`  | Import STL files                   |
+| `import_iges` | Import IGES files                  |
+| `import_obj`  | Import OBJ files as mesh           |
+| `import_svg`  | Import SVG files as Draft geometry |
+| `import_dxf`  | Import DXF files                   |
 
 ---
 

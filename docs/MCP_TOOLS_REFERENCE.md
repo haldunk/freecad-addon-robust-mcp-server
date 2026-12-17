@@ -884,6 +884,56 @@ import_stl(
 ) -> dict
 ```
 
+### import_iges
+
+Import an IGES file (`.iges` or `.igs`).
+
+```python
+import_iges(
+    file_path: str,
+    doc_name: str | None = None
+) -> dict
+```
+
+### import_obj
+
+Import a Wavefront OBJ file as mesh objects.
+
+```python
+import_obj(
+    file_path: str,
+    doc_name: str | None = None
+) -> dict
+```
+
+### import_svg
+
+Import an SVG file as Draft geometry.
+
+```python
+import_svg(
+    file_path: str,
+    doc_name: str | None = None
+) -> dict
+```
+
+### import_dxf
+
+Import a DXF file. FreeCAD's DXF import dialog is suppressed for the call, so
+the import cannot block waiting for a person; the previous preferences are
+restored afterwards.
+
+```python
+import_dxf(
+    file_path: str,
+    doc_name: str | None = None,
+    import_mode: str = "shapes"
+) -> dict
+```
+
+**Import modes:** `draft` (Draft objects), `primitives` (Part primitives),
+`shapes` (plain shapes, the FreeCAD default), `fused` (shapes fused per layer).
+
 ---
 
 ## View Tools

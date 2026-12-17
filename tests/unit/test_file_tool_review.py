@@ -572,6 +572,10 @@ async def test_document_file_tools_bind_active_document(
     [
         ("import_step", {"file_path": "/tmp/model.step"}),
         ("import_stl", {"file_path": "/tmp/model.stl"}),
+        ("import_iges", {"file_path": "/tmp/model.iges"}),
+        ("import_obj", {"file_path": "/tmp/model.obj"}),
+        ("import_svg", {"file_path": "/tmp/model.svg"}),
+        ("import_dxf", {"file_path": "/tmp/model.dxf"}),
         ("insert_part_from_library", {"part_path": "/tmp/model.step"}),
         ("draft_shapestring", {"text": "O", "font_path": "/tmp/font.ttf"}),
     ],
@@ -638,7 +642,15 @@ async def test_import_binds_existing_or_new_document(
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    "tool_name,module_name", [("import_step", "Part"), ("import_stl", "Mesh")]
+    "tool_name,module_name",
+    [
+        ("import_step", "Part"),
+        ("import_stl", "Mesh"),
+        ("import_iges", "Part"),
+        ("import_obj", "Mesh"),
+        ("import_svg", "importSVG"),
+        ("import_dxf", "importDXF"),
+    ],
 )
 async def test_import_without_initial_document_uses_new_document(
     tool_name, module_name, monkeypatch: pytest.MonkeyPatch, tmp_path
@@ -653,7 +665,18 @@ async def test_import_without_initial_document_uses_new_document(
     source.write_text("fixture")
     later = SimpleNamespace(Name="Later", Objects=[])
     created = SimpleNamespace(Name="Imported", Objects=[], recompute=lambda: None)
-    freecad = SimpleNamespace(ActiveDocument=later, newDocument=lambda _: created)
+    params: dict[str, object] = {"dxfShowDialog": True, "DxfImportMode": 0}
+    group = SimpleNamespace(
+        GetBool=params.get,
+        GetInt=params.get,
+        SetBool=params.__setitem__,
+        SetInt=params.__setitem__,
+    )
+    freecad = SimpleNamespace(
+        ActiveDocument=later,
+        newDocument=lambda _: created,
+        ParamGet=lambda _path: group,
+    )
     module = ModuleType(module_name)
     destinations = []
 
@@ -688,6 +711,7 @@ async def test_import_without_initial_document_uses_new_document(
     assert result["document"] == "Imported"
     assert destinations == ["Imported"]
     assert not later.Objects
+    assert params == {"dxfShowDialog": True, "DxfImportMode": 0}
 
 
 @pytest.mark.asyncio

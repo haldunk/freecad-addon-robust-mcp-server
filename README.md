@@ -55,7 +55,7 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server that 
       - [PartDesign - Patterns & Edges (5 tools)](#partdesign---patterns--edges-5-tools)
       - [View & Display (11 tools)](#view--display-11-tools)
       - [Undo/Redo (3 tools)](#undoredo-3-tools)
-      - [Export/Import (7 tools)](#exportimport-7-tools)
+      - [Export/Import (11 tools)](#exportimport-11-tools)
       - [Macro Management (6 tools)](#macro-management-6-tools)
       - [Parts Library (2 tools)](#parts-library-2-tools)
   - [For Developers](#for-developers)
@@ -562,7 +562,7 @@ embedded mode; an unavailable source returns an error.*
 | `redo`                 | Redo a previously undone operation | All  |
 | `get_undo_redo_status` | Get available undo/redo operations | All  |
 
-#### Export/Import (7 tools)
+#### Export/Import (11 tools)
 
 | Tool          | Description                                | Mode |
 | ------------- | ------------------------------------------ | ---- |
@@ -573,6 +573,10 @@ embedded mode; an unavailable source returns an error.*
 | `export_iges` | Export to IGES format (older CAD exchange) | All  |
 | `import_step` | Import a STEP file                         | All  |
 | `import_stl`  | Import an STL file as mesh                 | All  |
+| `import_iges` | Import an IGES file                        | All  |
+| `import_obj`  | Import a Wavefront OBJ file as mesh        | All  |
+| `import_svg`  | Import an SVG file as Draft geometry       | All  |
+| `import_dxf`  | Import a DXF file (no import dialog)       | All  |
 
 #### Macro Management (6 tools)
 

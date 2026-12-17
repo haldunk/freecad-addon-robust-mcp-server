@@ -1606,6 +1606,26 @@ Check with: sketch.DoF gives the DoF count (0 = fully constrained).""",
                             "description": "Import STL file",
                             "key_params": ["file_path"],
                         },
+                        {
+                            "name": "import_iges",
+                            "description": "Import IGES file",
+                            "key_params": ["file_path"],
+                        },
+                        {
+                            "name": "import_obj",
+                            "description": "Import OBJ file as mesh",
+                            "key_params": ["file_path"],
+                        },
+                        {
+                            "name": "import_svg",
+                            "description": "Import SVG file as Draft geometry",
+                            "key_params": ["file_path"],
+                        },
+                        {
+                            "name": "import_dxf",
+                            "description": "Import DXF file",
+                            "key_params": ["file_path", "import_mode"],
+                        },
                     ],
                 },
                 "macros": {

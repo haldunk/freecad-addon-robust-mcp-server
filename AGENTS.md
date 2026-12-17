@@ -2072,6 +2072,10 @@ The MCP server provides a `freecad://capabilities` resource that returns a compl
 | `export_iges` | Export objects to IGES format.                     |
 | `import_step` | Import STEP files.                                 |
 | `import_stl`  | Import STL files.                                  |
+| `import_iges` | Import IGES files.                                 |
+| `import_obj`  | Import OBJ files as mesh objects.                  |
+| `import_svg`  | Import SVG files as Draft geometry.                |
+| `import_dxf`  | Import DXF files (import dialog suppressed).       |
 
 ### Macro Tools
 

@@ -258,6 +258,95 @@ class TestExportTools:
         mock_bridge.execute_python.assert_called_once()
 
     @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        ("tool_name", "module", "call"),
+        [
+            ("import_iges", "Part", "Part.insert('/tmp/in.iges', doc.Name)"),
+            ("import_obj", "Mesh", "Mesh.insert('/tmp/in.obj', doc.Name)"),
+            ("import_svg", "importSVG", "importSVG.insert('/tmp/in.svg', doc.Name)"),
+            ("import_dxf", "importDXF", "importDXF.insert('/tmp/in.dxf', doc.Name)"),
+        ],
+    )
+    async def test_new_import_tools(
+        self, register_tools, mock_bridge, tool_name, module, call
+    ):
+        """IGES/OBJ/SVG/DXF imports run their FreeCAD module and list new objects."""
+        mock_bridge.execute_python = AsyncMock(
+            return_value=ExecutionResult(
+                success=True,
+                result={"success": True, "document": "Imported", "objects": ["A"]},
+                stdout="",
+                stderr="",
+                execution_time_ms=10.0,
+            )
+        )
+        suffix = {"import_iges": "iges", "import_obj": "obj"}.get(
+            tool_name, tool_name[-3:]
+        )
+
+        result = await register_tools[tool_name](file_path=f"/tmp/in.{suffix}")
+
+        assert result["success"] is True
+        assert result["objects"] == ["A"]
+        code = mock_bridge.execute_python.call_args.args[0]
+        assert f"import {module}" in code
+        assert call in code
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        "tool_name", ["import_iges", "import_obj", "import_svg", "import_dxf"]
+    )
+    async def test_new_import_tools_failure(
+        self, register_tools, mock_bridge, tool_name
+    ):
+        """Import failures should raise ValueError with the traceback."""
+        mock_bridge.execute_python = AsyncMock(
+            return_value=ExecutionResult(
+                success=False,
+                result=None,
+                stdout="",
+                stderr="",
+                execution_time_ms=5.0,
+                error_traceback="boom",
+            )
+        )
+
+        with pytest.raises(ValueError, match="boom"):
+            await register_tools[tool_name](file_path="/tmp/in.x")
+
+    @pytest.mark.asyncio
+    async def test_import_dxf_mode_and_dialog(self, register_tools, mock_bridge):
+        """import_dxf suppresses the dialog, sets the mode and reports it."""
+        mock_bridge.execute_python = AsyncMock(
+            return_value=ExecutionResult(
+                success=True,
+                result={"success": True, "document": "D", "objects": []},
+                stdout="",
+                stderr="",
+                execution_time_ms=10.0,
+            )
+        )
+
+        result = await register_tools["import_dxf"](
+            file_path="/tmp/in.dxf", import_mode="Fused"
+        )
+
+        assert result["import_mode"] == "fused"
+        code = mock_bridge.execute_python.call_args.args[0]
+        assert 'SetBool("dxfShowDialog", False)' in code
+        assert 'SetInt("DxfImportMode", 3)' in code
+        assert "finally:" in code
+
+    @pytest.mark.asyncio
+    async def test_import_dxf_rejects_unknown_mode(self, register_tools, mock_bridge):
+        """An unknown import_mode is rejected before any code runs."""
+        with pytest.raises(ValueError, match="Invalid import_mode"):
+            await register_tools["import_dxf"](
+                file_path="/tmp/in.dxf", import_mode="bogus"
+            )
+        mock_bridge.execute_python.assert_not_called()
+
+    @pytest.mark.asyncio
     async def test_export_step_failure(self, register_tools, mock_bridge):
         """export_step should raise ValueError on failure."""
         mock_bridge.execute_python = AsyncMock(

@@ -357,6 +357,10 @@ If boolean fails:
 ## Import Formats
 - `import_step()` - Preserves precise CAD geometry
 - `import_stl()` - Imports as mesh (may need conversion for CAD ops)
+- `import_iges()` - Imports IGES CAD geometry
+- `import_obj()` - Imports Wavefront OBJ as mesh
+- `import_svg()` - Imports SVG as Draft geometry (2D)
+- `import_dxf()` - Imports DXF drawings (2D); `import_mode` selects the object type
 
 ## Common Issues
 - **Export fails**: Object has invalid shape
@@ -786,7 +790,7 @@ Use the `{info["tool"]}` tool with parameters:
         """Guide for importing models into FreeCAD.
 
         Args:
-            source_format: Source file format (STEP, STL).
+            source_format: Source file format (STEP, STL, IGES, OBJ, SVG, DXF).
 
         Returns:
             Import guidance for the specified format.
@@ -801,6 +805,26 @@ Use the `{info["tool"]}` tool with parameters:
                 "tool": "import_stl",
                 "description": "Imports triangulated mesh",
                 "notes": "Results in Mesh object, may need conversion for CAD operations",
+            },
+            "IGES": {
+                "tool": "import_iges",
+                "description": "Imports CAD geometry from the older IGES exchange format",
+                "notes": "Surfaces may need repair; STEP is preferred when available",
+            },
+            "OBJ": {
+                "tool": "import_obj",
+                "description": "Imports Wavefront OBJ meshes",
+                "notes": "Results in Mesh objects, may need conversion for CAD operations",
+            },
+            "SVG": {
+                "tool": "import_svg",
+                "description": "Imports SVG paths as 2D Draft geometry",
+                "notes": "Units follow the SVG file; check scale after import",
+            },
+            "DXF": {
+                "tool": "import_dxf",
+                "description": "Imports 2D DXF drawings",
+                "notes": "Use import_mode to choose draft, primitives, shapes or fused objects",
             },
         }
 

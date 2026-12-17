@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+- `import_iges`, `import_obj`, `import_svg` and `import_dxf` import IGES, OBJ,
+  SVG and DXF files. `import_dxf` suppresses FreeCAD's DXF import dialog for
+  the call so an unattended import cannot block, and accepts an `import_mode`.
+
 ## Version 0.8.1 (2026-12-16)
 
 ### Added
